@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sip & Confess – Randomizer</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 50%, #4c1d95 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 24px;
+      padding: 32px 24px;
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(251, 191, 36, 0.2);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .question-box {
+      min-height: 150px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 12px 0 24px;
+      padding: 20px;
+      background: rgba(15, 23, 42, 0.45);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #question-text {
+      font-size: 1.4rem;
+      font-weight: 600;
+      line-height: 1.45;
+      color: #ffffff;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 16px 24px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #1e1b4b;
+      background: #fbbf24;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.2s ease;
+      box-shadow: 0 6px 20px rgba(251, 191, 36, 0.35);
+    }
+
+    .btn:hover {
+      background: #fcd34d;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .footer {
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: #93c5fd;
+      text-decoration: underline;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="badge">Busted! Sip &amp; Confess</div>
+
+    <div class="question-box">
+      <p id="question-text">Loading question...</p>
+    </div>
+
+    <button class="btn" id="next-btn" onclick="showRandomQuestion()">
+      Next Random Question
+    </button>
+
+    <div class="footer">
+      <span id="counter">Remaining: 22 / 22</span>
+      <button class="reset-link" onclick="resetDeck()">Reset Deck</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      "What was your worst date?",
+      "What's your biggest pet peeve?",
+      "What's a secret talent nobody here knows about?",
+      "What is the most childish thing you still do?",
+      "What was your very first job or side hustle?",
+      "If you didn't work in your current field, what would your dream job be?",
+      "If you could only eat one Filipino merienda food for the rest of your life, what would it be?",
+      "What is the funniest reason you've ever been late to something?",
+      "What is your ultimate go-to karaoke song—no shame allowed?",
+      "What is a completely useless talent you have?",
+      "If you suddenly won the lottery tomorrow, what is the very first silly thing you would buy?",
+      "What was your childhood dream job before you entered the real world?",
+      "Have you ever pretended to understand something at work when you actually had zero clue?",
+      "What is your biggest irrational fear?",
+      "If you could instantly master any skill overnight without practicing, what would you pick?",
+      "What is the funniest or most awkward first impression someone ever had of you?",
+      "What is a small, harmless habit of yours that would drive a roommate crazy?",
+      "What is the most impulsive purchase you've ever made online?",
+      "If your life had a theme song every time you walked into a room, what would it be?",
+      "What is one household chore you would happily pay someone else to never do again?",
+      "What is the boldest excuse you've ever used to get out of plans?",
+      "What is the most memorable travel fail or wrong turn you've ever experienced?"
+    ];
+
+    let remaining = [...questions];
+
+    function showRandomQuestion() {
+      const textEl = document.getElementById("question-text");
+      const counterEl = document.getElementById("counter");
+
+      if (remaining.length === 0) {
+        remaining = [...questions];
+      }
+
+      const randomIndex = Math.floor(Math.random() * remaining.length);
+      const selected = remaining.splice(randomIndex, 1)[0];
+
+      textEl.style.opacity = 0;
+      setTimeout(() => {
+        textEl.textContent = `"${selected}"`;
+        textEl.style.opacity = 1;
+      }, 120);
+
+      counterEl.textContent = `Remaining: ${remaining.length} / ${questions.length}`;
+    }
+
+    function resetDeck() {
+      remaining = [...questions];
+      showRandomQuestion();
+    }
+
+    // Automatically run on page load (when QR code is scanned)
+    window.addEventListener("DOMContentLoaded", showRandomQuestion);
+  </script>
+</body>
+</html>
